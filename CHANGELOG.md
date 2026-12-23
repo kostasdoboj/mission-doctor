@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- Does not lock the mission file any more, so DCS can save it while Mission Doctor is open
+
 ## 0.6
 
 First public release.

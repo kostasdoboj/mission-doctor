@@ -1,9 +1,9 @@
 """Mission Doctor engine: opens a .miz (or a .lua) and reports what is broken."""
-import collections, difflib, hashlib, json, os, re, sys, zipfile
+import collections, difflib, hashlib, io, json, os, re, sys, zipfile
 from dataclasses import dataclass, field
 import luatools as L
 
-VERSION = '0.6'
+VERSION = '0.6.1'
 ERROR, WARNING, INFO = 'error', 'warning', 'info'
 HERE = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
 API = json.load(open(os.path.join(HERE, 'api.json')))
@@ -77,7 +77,9 @@ class Mission:
     def __init__(self, path):
         self.path, self.damaged = path, []
         try:
-            z = zipfile.ZipFile(path)
+            # read it all at once: Windows locks a file for as long as it is open, and DCS must be able to save it
+            with open(path, 'rb') as fh:
+                z = zipfile.ZipFile(io.BytesIO(fh.read()))
         except Exception:
             raise BadMission('This file is not a valid .miz (a .miz is a ZIP file, and this one can not be opened).')
         self.files, self.raw = {}, z
