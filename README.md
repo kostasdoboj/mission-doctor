@@ -4,6 +4,8 @@ Finds broken triggers and script mistakes in DCS World missions before you fly t
 
 Drop in a `.miz`. Mission Doctor shows what is broken, where it is, and how to fix it. It only reads your mission and never changes it.
 
+<img width="1456" height="863" alt="image" src="https://github.com/user-attachments/assets/27201153-e9ed-47f7-a585-500bac3ae01a" />
+
 ## Download
 
 Get `MissionDoctor.exe` from the [latest release](../../releases/latest). It is one file, and there is nothing to install.
