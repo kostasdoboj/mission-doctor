@@ -109,6 +109,14 @@ class EngineTest(unittest.TestCase):
         with self.assertRaises(engine.BadMission):
             engine.Doctor(self.file('bad.miz', 'hello')).run()
 
+    def test_mission_file_is_not_kept_open(self):
+        self.check([('a.lua', 'x = 1')])
+        path = os.path.join(self.dir.name, 'test.miz')
+        doctor = engine.Doctor(path)
+        doctor.run()
+        os.remove(path)             # fails on Windows while the file is open
+        self.assertTrue(doctor.mis.raw.fp.__class__.__name__ == 'BytesIO')
+
     def test_data_is_never_run(self):
         data = luatools.parse_data('mission = { ["a"] = "x\\\r\ny", [2] = -1.5, b = { true, false } }')
         self.assertEqual(data['mission'], {'a': 'x\ny', 2: -1.5, 'b': {1: True, 2: False}})
