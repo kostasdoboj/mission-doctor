@@ -4,8 +4,6 @@ Finds broken triggers and script mistakes in DCS World missions before you fly t
 
 Drop in a `.miz`. Mission Doctor shows what is broken, where it is, and how to fix it. It only reads your mission and never changes it.
 
-![Mission Doctor showing the problems in a mission, with the code and a map](docs/main.png)
-
 ## Download
 
 Get `MissionDoctor.exe` from the [latest release](../../releases/latest). It is one file, and there is nothing to install.
@@ -53,8 +51,6 @@ If a message is not a problem in your mission, choose **This is fine**. It stays
 Mission Doctor reads the copy of each library inside your mission, so it checks against the exact version you use. It recognizes MOOSE, MIST, CTLD, CSAR, Skynet IADS, DML, SPGG, EWRS, Splash Damage, STTS, VEAF and others, and can usually recognize a library it has never seen.
 
 Choose **Libraries** to add your own. You can also check your scripts against a different version, for example to see whether they would still work after updating MOOSE.
-
-![The Libraries window](docs/libraries.png)
 
 ## What it can not do
 
