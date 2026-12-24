@@ -12,6 +12,10 @@ Get `MissionDoctor.exe` from the [latest release](../../releases/latest). It is 
 
 Windows may say "unknown publisher", because the app is not signed. Choose **More info**, then **Run anyway**. The exe is built by GitHub from the code on this page.
 
+<p align="center">
+  <a href="https://modhangar.com/mods/mission-doctor/"><img src="https://modhangar.com/insignia/modhangar-en.png" alt="Mission Doctor on Modhangar" /></a>
+</p>
+
 ## What it checks
 
 **Scripts**
